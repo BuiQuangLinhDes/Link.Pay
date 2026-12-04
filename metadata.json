@@ -1,0 +1,6 @@
+{
+  "name": "Link.Pay – Sổ nợ thông minh",
+  "description": "Ứng dụng ghi chú và quản lý sổ nợ cá nhân thông minh, trực quan và hiện đại của Link.Pay",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
