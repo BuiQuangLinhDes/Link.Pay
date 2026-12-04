@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-apple-modal {
+  animation: appleModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-apple-modal,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.ledger-page {
+  position: relative;
+  isolation: isolate;
+  background: #f6f8fc;
+}
+.ledger-page::before {
+  content: "";
+  position: fixed;
+  inset: -5%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 18%, #d9e8ff 0%, transparent 47%),
+    radial-gradient(ellipse at 89% 72%, #e3dff6 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 92%, #d8eee9 0%, transparent 45%);
+}
+.ledger-card {
+  cursor: pointer;
+  box-shadow: 0 3px 12px #283d5910;
+}
+.locked-card {
+  background: linear-gradient(125deg, #fff 48%, #eef3ff);
+}
+.card-lock {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #374761;
+  border: 1px solid #dbe4f0;
+  border-radius: 50%;
+  background: #fffffff2;
+  box-shadow: 0 3px 10px #34476610;
+}
+.ledger-card:focus-visible {
+  outline: 3px solid #496aab;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .ledger-card:hover {
+    border-color: #a8b9d5;
+    box-shadow: 0 10px 24px #293c601c;
+  }
+}
+@keyframes ledger-background-drift {
+  to { transform: translate(2%, -1.8%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-page::before { animation: ledger-background-drift 16s ease-in-out infinite alternate; }
+  .ledger-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+  @media (hover: hover) {
+    .ledger-card:hover { transform: translateY(-3px); }
+  }
+  .ledger-card:active { transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger-card { transition: none; }
+}

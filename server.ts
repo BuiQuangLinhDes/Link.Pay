@@ -459,6 +459,8 @@ async function startServer() {
       };
     }
     res.json({
+      cardLabels: person ? {} : Object.fromEntries(store.people.filter(p => p.publicLabel)
+        .map(p => [publicCardId(store, p.id), p.publicLabel])),
       lockedCards: person ? [] : store.people.map(p => publicCardId(store, p.id)),
       people: person ? [person] : [],
       debts: person ? store.debts.filter(d => d.personName.trim().toLowerCase() === person.name.trim().toLowerCase()) : [],
@@ -466,10 +468,22 @@ async function startServer() {
     });
   });
 
+  app.put('/api/people/:id/public-label', requireAdmin, (req, res) => {
+    const store = ensureStore();
+    const person = store.people.find(p => p.id === req.params.id);
+    if (!person) { res.status(404).json({error: 'Thẻ không còn tồn tại.'}); return; }
+    const label = req.body?.label;
+    if (typeof label !== 'string' || label.trim().length > 50) {
+      res.status(400).json({error: 'Tên thẻ tối đa 50 ký tự.'}); return;
+    }
+    person.publicLabel = label.trim();
+    saveStore(store);
+    res.json({label: person.publicLabel});
+  });
   app.get('/api/people/:id/access', requireAdmin, (req, res) => {
     const store = ensureStore();
     const access = store.cardAccess?.[req.params.id];
-    res.json({shareId: access?.shareId || null, cardId: publicCardId(store, req.params.id), sharedReady: Boolean(access)});
+    res.json({label: store.people.find(p => p.id === req.params.id)?.publicLabel || '', shareId: access?.shareId || null, cardId: publicCardId(store, req.params.id), sharedReady: Boolean(access)});
   });
   app.put('/api/people/:id/access', requireAdmin, (req, res) => {
     const store = ensureStore();
